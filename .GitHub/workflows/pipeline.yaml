@@ -28,5 +28,5 @@ jobs:
           password: dckr_pat_4bGGekpo0tVZeNt1ALxF76jTd5s
       - name: build the image
         run: |
-          docker build . -t deepamahanandi/testimage:${{github.sha}}
-          docker push deepamahanandi/testimage:${{github.sha}}
+          docker build . -t deepamahanandi/testimage:v2
+          docker push deepamahanandi/testimage:v2

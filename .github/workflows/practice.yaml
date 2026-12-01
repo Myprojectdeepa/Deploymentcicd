@@ -29,5 +29,5 @@ jobs:
       - name: build image
         run: |
          docker build . -t deepamahanandi/testimage:v3
-         docker push deepamahanandi/dockerimage:v3
+         docker push deepamahanandi/testimage:v3
   

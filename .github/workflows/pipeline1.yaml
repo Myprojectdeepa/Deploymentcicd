@@ -1,1 +1,11 @@
-
+name: fundtransferservice
+on:
+  repository_dispatch: 
+    types: [jar-build2]
+jobs:
+  callworkflow:
+    uses: .github/workflows/module.yaml
+    with:
+      run-id: ${{github.event.client_payload.run_id}}
+    secrets:
+      DEV_TOKEN: ${{secrets.DEV_TOKEN}}

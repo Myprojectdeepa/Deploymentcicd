@@ -20,7 +20,7 @@ jobs:
       - name: download the artifact
         uses: actions/download-artifact@v4
         with:
-          name: java-jar
+          name: jar-file
           path: target
           repository: Myprojectdeepa/Myfirstdockerapporg
           github-token: ${{secrets.Dev_Token}}

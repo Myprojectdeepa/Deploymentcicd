@@ -1,0 +1,33 @@
+name: practice
+on:
+  repository_dispatch: 
+    types: [practice]
+jobs:
+  downloadartifact:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout
+        uses: actions/checkout@v2
+      - name: download the artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: jar-file
+          github-token: ${{secrets.DEV_TOKEN}}
+          path: target
+          repository: Myprojectdeepa/Myfirstdockerapporg
+          run-id: ${{github.event.client_payload.run_id}}
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: docker login
+        uses: docker/login-action@v4
+        with:
+          username: deepamahanandi
+          passowrd: dckr_pat_4bGGekpo0tVZeNt1ALxF76jTd5s
+      - name: build image
+        run: |
+         docker build . -t deepamahanandi/testimage:v3
+         docker push deepamahanandi/dockerimage:v3
+  

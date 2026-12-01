@@ -1,1 +1,12 @@
-
+name: workflowcall
+on:
+  workflow_call: 
+    inputs:
+      run-id:
+        required: true
+        type: string
+    secrets:
+      DEV_TOKEN:
+        required: true
+jobs:
+  compile:

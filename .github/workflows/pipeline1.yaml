@@ -15,4 +15,4 @@ jobs:
     steps:
       - name: display the output
         run: |
-          echo "${{needs.callworkflow.outputs.imagee_tag}}
+          echo "${{needs.callworkflow.outputs.imagee_tag}}"

@@ -9,8 +9,9 @@ on:
       DEV_TOKEN:
         required: true
     outputs:
-      image_tag: 
-        value: ${{jobs.compile.outputs.tag}}
+      imagee_tag: 
+        description: "Docker image tag"
+        value: ${{ jobs.compile.outputs.tag }}
 jobs:
   compile:
     runs-on: ubuntu-latest

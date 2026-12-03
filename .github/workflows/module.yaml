@@ -45,7 +45,4 @@ jobs:
       - name: output
         id: tag
         run: |
-          echo "image_tag=v2" >> $GITHUB_OUTPUT
-      - name: display the output
-        run: |
-          echo "${{steps.tag.outputs.image_tag}}"
+          echo "image_tag=v2" >> "$GITHUB_OUTPUT"

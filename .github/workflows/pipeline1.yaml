@@ -9,3 +9,10 @@ jobs:
       run-id: ${{github.event.client_payload.run_id}}
     secrets:
       DEV_TOKEN: ${{secrets.DEV_TOKEN}}
+  output:
+    runs-on: ubuntu-latest
+    needs: callworkflow
+    steps:
+      - name: display the output
+        run: |
+          echo "${{needs.callworkflow.outputs.image_tag}}

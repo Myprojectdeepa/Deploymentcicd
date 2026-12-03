@@ -8,10 +8,15 @@ on:
     secrets:
       DEV_TOKEN:
         required: true
+    outputs:
+      image_tag: 
+        value: ${{jobs.compile.outputs.tag}}
 jobs:
   compile:
     runs-on: ubuntu-latest
     environment: Uat
+    outputs:
+      tag: ${{steps.tag.outputs.image_tag}}
     steps:
       - name: checkout the code
         uses: actions/checkout@v2
@@ -36,3 +41,10 @@ jobs:
         run: |
           docker build . -t deepamahanandi/testimage:v2
           docker push deepamahanandi/testimage:v2
+      - name: output
+        id: tag
+        run: |
+          echo "image_tag=v2" >> $GITHUB_OUTPUT
+      - name: display the output
+        run: |
+          echo "${{steps.tag.outputs.image_tag}}
